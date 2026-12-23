@@ -22,27 +22,14 @@ public class Day04 {
     }
 
     private static int solvePart1() {
-        int answer = 1;
-        MessageDigest md = null;
-        String hash = "     ";
-
-        try {
-            md = MessageDigest.getInstance("MD5");
-        } catch (NoSuchAlgorithmException e) {
-            e.getStackTrace();
-            System.exit(1);
-        }
-
-        while (!hash.startsWith("00000")) {
-            md.update((secretKey + answer++).getBytes());
-            byte[] digest = md.digest();
-            hash = HexFormat.of().formatHex(digest);
-        }
-
-        return answer - 1;
+        return solve("00000");
     }
 
     private static int solvePart2() {
+        return solve("000000");
+    }
+
+    private static int solve(String target) {
         int answer = 1;
         MessageDigest md = null;
         String hash = "     ";
@@ -54,7 +41,7 @@ public class Day04 {
             System.exit(1);
         }
 
-        while (!hash.startsWith("000000")) {
+        while (!hash.startsWith(target)) {
             md.update((secretKey + answer++).getBytes());
             byte[] digest = md.digest();
             hash = HexFormat.of().formatHex(digest);
