@@ -7,33 +7,57 @@ import java.util.function.Supplier;
 
 public class Day01 {
 
+    private static String input;
+
     void main() {
         readFile();
 
-        long part1Result = timeExecution(Day01::solvePart1);
+        int part1Result = timeExecution(Day01::solvePart1);
         System.out.println("Part 1 solution: " + part1Result);
 
-        long part2Result = timeExecution(Day01::solvePart2);
+        int part2Result = timeExecution(Day01::solvePart2);
         System.out.println("Part 2 solution: " + part2Result);
     }
 
-    private static long solvePart1() {
-        return 0;
+    private static int solvePart1() {
+        int floor = 0;
+
+        for (char c : input.toCharArray()) {
+            if (c == '(') {
+                floor++;
+            } else {
+                floor--;
+            }
+        }
+
+        return floor;
     }
 
-    private static long solvePart2() {
-        return 0;
+    private static int solvePart2() {
+        int floor = 0;
+        int currCharIdx = 0;
+
+        while (floor != -1) {
+            if (input.charAt(currCharIdx++) == '(') {
+                floor++;
+            } else {
+                floor--;
+            }
+        }
+
+        return currCharIdx;
     }
 
     private static void treatInput(String line) {
-
+        input = line;
     }
 
     private static void readFile() {
-        String filename = Day01.class.getCanonicalName().toLowerCase() + ".txt";
-        File myObj = new File(System.getProperty("user.dir") + "/input/" + filename);
+        String filename = Day01.class.getCanonicalName().toLowerCase()
+                .substring(4).replace(".d", "/d") + ".txt";
+        File file = new File(System.getProperty("user.dir") + "/input/" + filename);
 
-        try (Scanner myReader = new Scanner(myObj)) {
+        try (Scanner myReader = new Scanner(file)) {
             while (myReader.hasNextLine()) {
                 treatInput(myReader.nextLine());
             }
